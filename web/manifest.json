@@ -1,6 +1,6 @@
 {
-    "name": "capigo_weeklywalk",
-    "short_name": "capigo_weeklywalk",
+    "name": "My Steps",
+    "short_name": "My Steps",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

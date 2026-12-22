@@ -7,17 +7,17 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>CapiGo</string>
+	<string>My Steps</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>CapiGo wymaga dostepu do lokalizacji, aby rejestrowac trase spaceru, truchtu i biegu.</string>
+	<string>My Steps wymaga dostepu do lokalizacji, aby rejestrowac trase spaceru, truchtu i biegu.</string>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>CapiGo rejestruje trase treningu w tle, gdy telefon jest zablokowany.</string>
+	<string>My Steps rejestruje trase treningu w tle, gdy telefon jest zablokowany.</string>
 	<key>NSMotionUsageDescription</key>
-	<string>CapiGo liczy kroki i tempo Twoich aktywnosci.</string>
+	<string>My Steps liczy kroki i tempo Twoich aktywnosci.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>CapiGo uzywa aparatu, aby umozliwic robienie zdjec na trasie aktywnosci.</string>
+	<string>My Steps uzywa aparatu, aby umozliwic robienie zdjec na trasie aktywnosci.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>CapiGo uzywa galerii zdjec, aby umozliwic dodawanie zdjec do podsumowania aktywnosci.</string>
+	<string>My Steps uzywa galerii zdjec, aby umozliwic dodawanie zdjec do podsumowania aktywnosci.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>
@@ -30,7 +30,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>capigo_weeklywalk</string>
+	<string>My Steps</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
