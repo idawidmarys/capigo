@@ -86,13 +86,13 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final canGoNext = _selectedMonth.isBefore(DateTime(now.year, now.month));
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.bg(context),
       appBar: AppBar(
         title: Text(
           LocalizationService.tr('full_history_title', lang),
-          style: const TextStyle(
+          style: TextStyle(
             fontWeight: FontWeight.bold,
-            color: AppColors.textDark,
+            color: AppColors.text(context),
           ),
         ),
       ),
@@ -103,9 +103,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.card(context),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.cardBorder(context)),
             ),
             child: Row(
               children: [
@@ -187,9 +187,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.card(context),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.cardBorder(context)),
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -200,10 +200,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 ),
                 Text(
                   monthName[0].toUpperCase() + monthName.substring(1),
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
-                    color: AppColors.textDark,
+                    color: AppColors.text(context),
                   ),
                 ),
                 IconButton(
@@ -262,9 +262,9 @@ class _HistoryScreenState extends State<HistoryScreen> {
             Container(
               padding: const EdgeInsets.all(32),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.card(context),
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: AppColors.cardBorder(context)),
               ),
               child: Column(
                 children: [
@@ -272,10 +272,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                   const SizedBox(height: 12),
                   Text(
                     LocalizationService.tr('no_walks_month', lang),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textDark,
+                      color: AppColors.text(context),
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -283,7 +283,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     lang == 'pl'
                         ? 'Wybierz inny miesiąc lub rozpocznij aktywność.'
                         : 'Choose another month or start an activity.',
-                    style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                    style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                   ),
                 ],
               ),
@@ -311,7 +311,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                       decoration: BoxDecoration(
-                        color: Colors.white,
+                        color: AppColors.card(context),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
                           color: AppColors.border,
@@ -347,10 +347,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   children: [
                                     Text(
                                       dateStr,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.bold,
-                                        color: AppColors.textDark,
+                                        color: AppColors.text(context),
                                       ),
                                     ),
                                     if (session.photoPaths.isNotEmpty) ...[
@@ -383,7 +383,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                 const SizedBox(height: 3),
                                 Text(
                                   '${session.type.getLocalizedName(lang)} • $min min • ${session.tempoName}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12,
                                     color: AppColors.textSecondary,
                                   ),
@@ -405,10 +405,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           const SizedBox(width: 8),
                           Text(
                             '${session.distanceKm.toStringAsFixed(1)} km',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.textDark,
+                              color: AppColors.text(context),
                             ),
                           ),
                           const SizedBox(width: 4),
@@ -442,7 +442,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                             ),
                             child: Text(
                               '⏱️ $gapText',
-                              style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+                              style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
                             ),
                           ),
                         ],
@@ -473,7 +473,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           children: [
             Text(
               value,
-              style: const TextStyle(
+              style: TextStyle(
                 fontSize: 18,
                 fontWeight: FontWeight.w800,
                 color: AppColors.forestGreen,
@@ -483,7 +483,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               const SizedBox(width: 2),
               Text(
                 unit,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: AppColors.forestGreen,
@@ -495,7 +495,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
         const SizedBox(height: 2),
         Text(
           label,
-          style: const TextStyle(fontSize: 11, color: AppColors.textSecondary),
+          style: TextStyle(fontSize: 11, color: AppColors.textSecondary),
         ),
       ],
     );
@@ -562,10 +562,10 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     const SizedBox(width: 8),
                     Text(
                       LocalizationService.tr('select_mode', lang),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+                        color: AppColors.text(context),
                       ),
                     ),
                   ],
@@ -579,7 +579,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                           : (lang == 'es'
                               ? 'Cambia de disciplina en cualquier momento. Cada modo tiene su propio objetivo semanal.'
                               : 'Switch disciplines anytime. Each mode has its own weekly goal.')),
-                  style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                  style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                 ),
                 const SizedBox(height: 16),
                 ...ActivityType.userSelectableModes.map((mode) {
@@ -614,7 +614,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                       subtitle: Text(
                         '${LocalizationService.tr('weekly_goal_header', lang)}: ${goal.toInt()} km',
-                        style: const TextStyle(fontSize: 12),
+                        style: TextStyle(fontSize: 12),
                       ),
                       trailing: isCurrent
                           ? const Icon(Icons.check_circle_rounded, color: AppColors.forestGreen)
@@ -657,7 +657,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
               Expanded(
                 child: Text(
                   '${LocalizationService.tr('weekly_goal_header', lang)}: ${mode.getLocalizedName(lang)}',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -673,12 +673,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         : (lang == 'es'
                             ? 'Esta es tu primera vez en este modo. Define cuántos kilómetros por semana deseas recorrer:'
                             : 'This is your first time in this mode. Set how many kilometers you want to cover each week:')),
-                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 20),
               Text(
                 '${goal.toInt()} km',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 36,
                   fontWeight: FontWeight.w900,
                   color: AppColors.forestGreen,
@@ -713,7 +713,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                       ),
                       child: Text(
                         lang == 'pl' ? '+ Więcej' : '+ More',
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.bold,
                           color: AppColors.forestGreen,

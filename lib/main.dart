@@ -57,6 +57,8 @@ class CapiGoApp extends StatelessWidget {
         Locale('es', ''),
       ],
       theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: userProvider.isDarkMode ? ThemeMode.dark : ThemeMode.light,
       home: userProvider.isLoading
           ? const Scaffold(
               body: Center(

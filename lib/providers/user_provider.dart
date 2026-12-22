@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../models/activity_session.dart';
 import '../models/activity_type.dart';
 import '../models/habit_item.dart';
@@ -12,6 +13,7 @@ class UserProvider extends ChangeNotifier {
   List<ActivitySession> _allSessions = [];
   bool _isLoading = true;
   bool _showAllActivities = false;
+  bool _isDarkMode = false;
 
   UserProfile get profile => _profile;
   String get languageCode => _profile.languageCode;
@@ -20,6 +22,24 @@ class UserProvider extends ChangeNotifier {
   bool get isOnboardingCompleted => _profile.isOnboardingCompleted;
   ActivityType get activeActivityType => _profile.activeActivityType;
   bool get showAllActivities => _showAllActivities;
+  bool get isDarkMode => _isDarkMode;
+
+  Future<void> setDarkMode(bool value) async {
+    if (_isDarkMode == value) return;
+    _isDarkMode = value;
+    notifyListeners();
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('is_dark_mode', value);
+    } catch (_) {}
+  }
+
+  Future<void> loadDarkMode() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _isDarkMode = prefs.getBool('is_dark_mode') ?? false;
+    } catch (_) {}
+  }
 
   void toggleAllActivitiesFilter() {
     _showAllActivities = !_showAllActivities;
@@ -81,6 +101,7 @@ class UserProvider extends ChangeNotifier {
     // Check weekly streak logic
     _profile = await StorageService.checkAndAdvanceStreak(_profile, _allSessions);
 
+    await loadDarkMode();
     _isLoading = false;
     notifyListeners();
 

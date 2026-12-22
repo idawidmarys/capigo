@@ -32,7 +32,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final currentType = userProvider.activeActivityType;
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: AppColors.bg(context),
       body: SafeArea(
         child: IndexedStack(
           index: _currentTabIndex,
@@ -44,11 +44,11 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
       ),
       bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
+        decoration: BoxDecoration(
+          color: AppColors.card(context),
           border: Border(
             top: BorderSide(
-              color: AppColors.border,
+              color: AppColors.cardBorder(context),
               width: 1,
             ),
           ),
@@ -108,9 +108,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Container(
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(
-                      color: Colors.white,
+                      color: AppColors.card(context),
                       borderRadius: BorderRadius.circular(16),
-                      border: Border.all(color: AppColors.border),
+                      border: Border.all(color: AppColors.cardBorder(context)),
                       boxShadow: [
                         BoxShadow(
                           color: Colors.black.withValues(alpha: 0.03),
@@ -127,11 +127,11 @@ class _HomeScreenState extends State<HomeScreen> {
                         Flexible(
                           child: Text(
                             '${LocalizationService.tr('mode', lang)}: ${currentType.getLocalizedName(lang)}',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w800,
                               letterSpacing: -0.2,
-                              color: AppColors.textDark,
+                              color: AppColors.text(context),
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -153,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.card(context),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
                       color: AppColors.border,
@@ -187,16 +187,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                   decoration: BoxDecoration(
-                    color: Colors.white,
+                    color: AppColors.card(context),
                     borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: AppColors.border),
+                    border: Border.all(color: AppColors.cardBorder(context)),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
                         LocalizationService.languageFlags[lang] ?? '🦫',
-                        style: const TextStyle(fontSize: 16),
+                        style: TextStyle(fontSize: 16),
                       ),
                       const SizedBox(width: 2),
                       const Icon(Icons.arrow_drop_down, size: 16, color: AppColors.textSecondary),
@@ -208,9 +208,9 @@ class _HomeScreenState extends State<HomeScreen> {
                     value: e.key,
                     child: Row(
                       children: [
-                        Text(LocalizationService.languageFlags[e.key] ?? '🦫', style: const TextStyle(fontSize: 18)),
+                        Text(LocalizationService.languageFlags[e.key] ?? '🦫', style: TextStyle(fontSize: 18)),
                         const SizedBox(width: 8),
-                        Text(e.value, style: const TextStyle(fontWeight: FontWeight.w600)),
+                        Text(e.value, style: TextStyle(fontWeight: FontWeight.w600)),
                       ],
                     ),
                   );
@@ -231,11 +231,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       '${LocalizationService.tr('greeting_prefix', lang)}, ${profile.name}!',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w900,
                         letterSpacing: -0.5,
-                        color: AppColors.textDark,
+                        color: AppColors.text(context),
                       ),
                     ),
                     const SizedBox(height: 4),
@@ -247,7 +247,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               : (lang == 'es'
                                   ? '¿Listo para tu ${currentType.getLocalizedName(lang)} de hoy?'
                                   : 'Ready for today\'s ${currentType.getLocalizedName(lang)}?')),
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 13,
                         color: AppColors.textSecondary,
                         fontWeight: FontWeight.w500,
@@ -300,7 +300,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       child: Icon(
                         tracking.isPaused ? Icons.pause_rounded : tracking.currentType.icon,
-                        color: Colors.white,
+                        color: AppColors.card(context),
                         size: 24,
                       ),
                     ),
@@ -324,10 +324,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                 tracking.isPaused
                                     ? (lang == 'pl' ? 'Trening wstrzymany' : (lang == 'de' ? 'Training pausiert' : (lang == 'es' ? 'Entrenamiento en pausa' : 'Workout paused')))
                                     : '${tracking.currentType.getLocalizedName(lang)} ${lang == 'pl' ? 'w toku' : (lang == 'de' ? 'im Gange' : (lang == 'es' ? 'en curso' : 'in progress'))}',
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
-                                  color: Colors.white,
+                                  color: AppColors.card(context),
                                 ),
                               ),
                             ],
@@ -357,9 +357,9 @@ class _HomeScreenState extends State<HomeScreen> {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.card(context),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.cardBorder(context)),
             ),
             child: Row(
               children: [
@@ -378,10 +378,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 Expanded(
                   child: Text(
                     currentType.streakText(profile.streakWeeks, lang),
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.bold,
-                      color: AppColors.textDark,
+                      color: AppColors.text(context),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -411,9 +411,9 @@ class _HomeScreenState extends State<HomeScreen> {
           Container(
             padding: const EdgeInsets.all(22),
             decoration: BoxDecoration(
-              color: Colors.white,
+              color: AppColors.card(context),
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.border),
+              border: Border.all(color: AppColors.cardBorder(context)),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.02),
@@ -433,7 +433,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Text(
                             '${LocalizationService.tr('weekly_goal_header', lang)} (${currentType.getLocalizedName(lang).toUpperCase()})',
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 0.9,
@@ -445,10 +445,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           const SizedBox(height: 2),
                           Text(
                             LocalizationService.tr('current_week', lang),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.textDark,
+                              color: AppColors.text(context),
                             ),
                           ),
                         ],
@@ -462,7 +462,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Text(
                             LocalizationService.tr('edit', lang),
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: AppColors.forestGreen,
@@ -504,7 +504,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       LocalizationService.tr('km_to_goal', lang, params: {'km': kmLeft.toStringAsFixed(1)}),
-                      style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                      style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
                     ),
                     Text(
                       '${(progress * 100).toInt()}%',
@@ -578,10 +578,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                       ? (lang == 'pl' ? 'Trening wstrzymany — Wróć do trasy' : (lang == 'de' ? 'Training pausiert — Zurück zur Route' : (lang == 'es' ? 'Entrenamiento en pausa — Volver a la ruta' : 'Workout paused — Return to route')))
                                       : (lang == 'pl' ? 'Trening w toku — Wróć do trasy' : (lang == 'de' ? 'Training läuft — Zurück zur Route' : (lang == 'es' ? 'Entrenamiento en curso — Volver a la ruta' : 'Workout in progress — Return to route'))))
                                   : currentType.getStartButtonText(lang),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 17,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                color: AppColors.card(context),
                               ),
                             ),
                             const SizedBox(height: 2),
@@ -606,7 +606,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         child: Icon(
                           tracking.isTracking ? Icons.navigation_rounded : Icons.arrow_forward_rounded,
-                          color: Colors.white,
+                          color: AppColors.card(context),
                           size: 20,
                         ),
                       ),
@@ -634,10 +634,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     : (lang == 'de'
                         ? 'Letzte Aktivitäten'
                         : (lang == 'es' ? 'Actividades recientes' : 'Recent activities')),
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textDark,
+                  color: AppColors.text(context),
                 ),
               ),
               // Toggle: Only current mode vs All activities
@@ -685,9 +685,9 @@ class _HomeScreenState extends State<HomeScreen> {
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: AppColors.card(context),
                 borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(color: AppColors.cardBorder(context)),
               ),
               child: Center(
                 child: Text(
@@ -700,7 +700,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               : (lang == 'es'
                                   ? 'No hay actividades guardadas en modo ${currentType.getLocalizedName(lang)}'
                                   : 'No activities saved in ${currentType.getLocalizedName(lang)} mode'))),
-                  style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                  style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
                 ),
               ),
             )
@@ -729,7 +729,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       padding: const EdgeInsets.symmetric(vertical: 4),
                       child: Text(
                         '⏱️ $gapText',
-                        style: const TextStyle(fontSize: 10, color: AppColors.textMuted),
+                        style: TextStyle(fontSize: 10, color: AppColors.textMuted),
                       ),
                     )
                   else
@@ -765,7 +765,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       LocalizationService.tr('select_mode', lang),
-                      style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.textDark),
+                      style: TextStyle(fontSize: 18, fontWeight: FontWeight.w900, color: AppColors.textDark),
                     ),
                     IconButton(
                       icon: const Icon(Icons.close),
@@ -805,7 +805,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                       subtitle: Text(
                         '${LocalizationService.tr('weekly_goal_header', lang)}: ${goal.toInt()} km',
-                        style: const TextStyle(fontSize: 12),
+                        style: TextStyle(fontSize: 12),
                       ),
                       trailing: isCurrent
                           ? const Icon(Icons.check_circle_rounded, color: AppColors.forestGreen)
@@ -849,7 +849,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Expanded(
                 child: Text(
                   '${LocalizationService.tr('weekly_goal_header', lang)}: ${mode.getLocalizedName(lang)}',
-                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),
             ],
@@ -865,12 +865,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         : (lang == 'es'
                             ? 'Esta es tu primera vez en este modo. Define cuántos kilómetros por semana deseas recorrer:'
                             : 'This is your first time in this mode. Set how many kilometers you want to cover each week:')),
-                style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
               ),
               const SizedBox(height: 20),
               Text(
                 '${goal.toInt()} km',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 36,
                   fontWeight: FontWeight.w900,
                   color: AppColors.forestGreen,
@@ -901,7 +901,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               child: Text(
                 lang == 'pl' ? 'Zapisz i zacznij' : (lang == 'de' ? 'Speichern & Los' : (lang == 'es' ? 'Guardar y comenzar' : 'Save & Start')),
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
             ),
           ],
@@ -917,7 +917,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
           color: AppColors.border,
@@ -946,10 +946,10 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     Text(
                       dateStr,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        color: AppColors.textDark,
+                        color: AppColors.text(context),
                       ),
                     ),
                     if (session.photoPaths.isNotEmpty) ...[
@@ -967,7 +967,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             const SizedBox(width: 2),
                             Text(
                               '${session.photoPaths.length}',
-                              style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
+                              style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: AppColors.forestGreen),
                             ),
                           ],
                         ),
@@ -978,7 +978,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: 2),
                 Text(
                   '$min min • ${session.tempoName} • ${session.calories} kcal',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
                   ),
@@ -991,10 +991,10 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(width: 8),
           Text(
             '${session.distanceKm.toStringAsFixed(1)} km',
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,
-              color: AppColors.textDark,
+              color: AppColors.text(context),
             ),
           ),
           const SizedBox(width: 4),
@@ -1033,7 +1033,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Navigator.pop(ctx);
               context.read<UserProvider>().deleteSession(session.id);
             },
-            child: Text(lang == 'pl' ? 'Usuń' : 'Delete', style: const TextStyle(color: Colors.white)),
+            child: Text(lang == 'pl' ? 'Usuń' : 'Delete', style: TextStyle(color: Colors.white)),
           ),
         ],
       ),
@@ -1088,7 +1088,7 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text(
                 '${tempGoal.toInt()} km',
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 40,
                   fontWeight: FontWeight.w900,
                   color: AppColors.forestGreen,
@@ -1120,7 +1120,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 backgroundColor: AppColors.forestGreen,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               ),
-              child: Text(LocalizationService.tr('save', lang), style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
+              child: Text(LocalizationService.tr('save', lang), style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),
             ),
           ],
         ),
@@ -1222,9 +1222,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: AppColors.card(context),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
+        border: Border.all(color: AppColors.cardBorder(context)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.02),
@@ -1241,15 +1241,15 @@ class _HomeScreenState extends State<HomeScreen> {
             children: [
               Text(
                 title,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textDark,
+                  color: AppColors.text(context),
                 ),
               ),
               Text(
                 unit,
-                style: const TextStyle(
+                style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textSecondary,
@@ -1273,8 +1273,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           : rod.toY.round().toString();
                       return BarTooltipItem(
                         '$valText $unit',
-                        const TextStyle(
-                          color: Colors.white,
+                        TextStyle(
+                          color: AppColors.card(context),
                           fontWeight: FontWeight.bold,
                           fontSize: 12,
                         ),
@@ -1302,7 +1302,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       interval: maxY / 3,
                       getTitlesWidget: (value, meta) => Text(
                         isDecimal ? value.toStringAsFixed(1) : value.round().toString(),
-                        style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                        style: TextStyle(fontSize: 10, color: AppColors.textSecondary),
                       ),
                     ),
                   ),
@@ -1316,7 +1316,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           padding: const EdgeInsets.only(top: 6),
                           child: Text(
                             dayLabels[idx],
-                            style: const TextStyle(
+                            style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
                               color: AppColors.textSecondary,
