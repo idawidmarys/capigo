@@ -478,7 +478,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
     for (int i = 0; i < 7; i++) {
       final day = today.subtract(Duration(days: 6 - i));
       dayLabels.add(DateFormat.E(lang).format(day));
-      final daySessions = userProvider.sessions.where((s) =>
+      final daySessions = userProvider.allSessions.where((s) =>
           s.type == activeType &&
           s.startTime.year == day.year &&
           s.startTime.month == day.month &&
