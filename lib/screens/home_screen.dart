@@ -259,7 +259,13 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Gotowy na dzisiejszy ${currentType.actionVerbPl}?',
+                      lang == 'pl'
+                          ? 'Gotowy na dzisiejszy ${currentType.actionVerbPl}?'
+                          : (lang == 'de'
+                              ? 'Bereit für dein heutiges ${currentType.getLocalizedName(lang)}?'
+                              : (lang == 'es'
+                                  ? '¿Listo para tu ${currentType.getLocalizedName(lang)} de hoy?'
+                                  : 'Ready for today\'s ${currentType.getLocalizedName(lang)}?')),
                       style: const TextStyle(
                         fontSize: 13,
                         color: AppColors.textSecondary,
@@ -657,7 +663,11 @@ class _HomeScreenState extends State<HomeScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Ostatnie aktywności',
+                lang == 'pl'
+                    ? 'Ostatnie aktywności'
+                    : (lang == 'de'
+                        ? 'Letzte Aktivitäten'
+                        : (lang == 'es' ? 'Actividades recientes' : 'Recent activities')),
                 style: const TextStyle(
                   fontSize: 16,
                   fontWeight: FontWeight.bold,
@@ -1069,12 +1079,12 @@ class _HomeScreenState extends State<HomeScreen> {
     final diff = current.difference(previous).abs();
     if (diff.inDays > 0) {
       final hours = diff.inHours % 24;
-      return '$diff.inDays d $hours h odstępu';
+      return '${diff.inDays}d ${hours}h';
     } else if (diff.inHours > 0) {
       final mins = diff.inMinutes % 60;
-      return '$diff.inHours h $mins m odstępu';
+      return '${diff.inHours}h ${mins}m';
     } else {
-      return '$diff.inMinutes m odstępu';
+      return '${diff.inMinutes}m';
     }
   }
 
