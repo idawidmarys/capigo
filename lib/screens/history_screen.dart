@@ -1,3 +1,4 @@
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -48,12 +49,12 @@ class _HistoryScreenState extends State<HistoryScreen> {
     final diff = current.difference(previous).abs();
     if (diff.inDays > 0) {
       final hours = diff.inHours % 24;
-      return '${diff.inDays}d ${hours}h odstępu';
+      return '${diff.inDays}d ${hours}h';
     } else if (diff.inHours > 0) {
       final mins = diff.inMinutes % 60;
-      return '${diff.inHours}h ${mins}m odstępu';
+      return '${diff.inHours}h ${mins}m';
     } else {
-      return '${diff.inMinutes}m odstępu';
+      return '${diff.inMinutes}m';
     }
   }
 
@@ -453,6 +454,157 @@ class _HistoryScreenState extends State<HistoryScreen> {
                 ],
               );
             }),
+          if (!userProvider.showAllActivities) ...[
+            const SizedBox(height: 16),
+            _buildLast7DaysChart(context, userProvider, activeType, lang),
+            const SizedBox(height: 16),
+          ],
+        ],
+      ),
+    );
+  }
+
+  Widget _buildLast7DaysChart(
+    BuildContext context,
+    UserProvider userProvider,
+    ActivityType activeType,
+    String lang,
+  ) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final List<double> dailyMinutes = List.filled(7, 0.0);
+    final List<String> dayLabels = [];
+
+    for (int i = 0; i < 7; i++) {
+      final day = today.subtract(Duration(days: 6 - i));
+      dayLabels.add(DateFormat.E(lang).format(day));
+      final daySessions = userProvider.sessions.where((s) =>
+          s.type == activeType &&
+          s.startTime.year == day.year &&
+          s.startTime.month == day.month &&
+          s.startTime.day == day.day);
+      final totalSec = daySessions.fold<int>(0, (sum, s) => sum + s.durationSeconds);
+      dailyMinutes[i] = totalSec / 60.0;
+    }
+
+    final maxVal = dailyMinutes.reduce((a, b) => a > b ? a : b);
+    final maxY = maxVal > 0 ? (maxVal * 1.25).ceilToDouble() : 30.0;
+    final titleText = lang == 'pl'
+        ? 'Ostatnie 7 dni (${activeType.getLocalizedName(lang)})'
+        : (lang == 'de'
+            ? 'Letzte 7 Tage (${activeType.getLocalizedName(lang)})'
+            : (lang == 'es'
+                ? 'Últimos 7 días (${activeType.getLocalizedName(lang)})'
+                : 'Last 7 days (${activeType.getLocalizedName(lang)})'));
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.bar_chart_rounded, size: 18, color: activeType.color),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  titleText,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.textDark,
+                  ),
+                ),
+              ),
+              Text(
+                'min',
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          SizedBox(
+            height: 150,
+            child: BarChart(
+              BarChartData(
+                maxY: maxY,
+                gridData: FlGridData(
+                  show: true,
+                  drawVerticalLine: false,
+                  horizontalInterval: maxY / 3,
+                  getDrawingHorizontalLine: (value) => FlLine(
+                    color: AppColors.border,
+                    strokeWidth: 1,
+                  ),
+                ),
+                borderData: FlBorderData(show: false),
+                titlesData: FlTitlesData(
+                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  leftTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 32,
+                      interval: maxY / 3,
+                      getTitlesWidget: (value, meta) => Text(
+                        value.toInt().toString(),
+                        style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                      ),
+                    ),
+                  ),
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      getTitlesWidget: (value, meta) {
+                        final idx = value.toInt();
+                        if (idx < 0 || idx >= dayLabels.length) return const SizedBox.shrink();
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            dayLabels[idx],
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                barGroups: List.generate(7, (i) {
+                  return BarChartGroupData(
+                    x: i,
+                    barRods: [
+                      BarChartRodData(
+                        toY: dailyMinutes[i],
+                        color: activeType.color,
+                        width: 16,
+                        borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
+                      ),
+                    ],
+                  );
+                }),
+              ),
+            ),
+          ),
         ],
       ),
     );
