@@ -24,7 +24,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
     final int sec = widget.session.durationSeconds % 60;
 
     return Scaffold(
-      backgroundColor: AppColors.bg(context),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(LocalizationService.tr('report_title', lang)),
         leading: IconButton(
@@ -39,9 +39,9 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.cardBorder(context)),
+              border: Border.all(color: AppColors.border),
               boxShadow: [
                 BoxShadow(
                   color: Colors.black.withValues(alpha: 0.03),
@@ -56,7 +56,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                   width: 76,
                   height: 76,
                   decoration: BoxDecoration(
-                    color: AppColors.tint(context),
+                    color: AppColors.softGreenTint,
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: ClipRRect(
@@ -79,7 +79,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                     children: [
                       Text(
                         LocalizationService.tr('report_subtitle', lang),
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
                           color: AppColors.forestGreen,
@@ -88,9 +88,9 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                       const SizedBox(height: 6),
                       Text(
                         widget.session.congratulationMessage,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 13,
-                          color: AppColors.text(context),
+                          color: AppColors.textDark,
                           height: 1.3,
                         ),
                       ),
@@ -107,9 +107,9 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.cardBorder(context)),
+              border: Border.all(color: AppColors.border),
             ),
             child: Column(
               children: [
@@ -134,7 +134,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                     ),
                   ],
                 ),
-                Divider(height: 28),
+                const Divider(height: 28),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -165,9 +165,9 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.cardBorder(context)),
+              border: Border.all(color: AppColors.border),
             ),
             child: Row(
               children: [
@@ -175,7 +175,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppColors.tint(context),
+                    color: AppColors.softGreenTint,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Center(
@@ -189,12 +189,12 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                     children: [
                       Text(
                         '${lang == 'pl' ? 'Średnie tempo' : (lang == 'de' ? 'Durchschnittstempo' : (lang == 'es' ? 'Ritmo medio' : 'Average pace'))}: ${widget.session.tempoName}',
-                        style: TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textDark),
+                        style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textDark),
                       ),
                       const SizedBox(height: 2),
                       Text(
                         '${lang == 'pl' ? 'Średnie tempo' : (lang == 'de' ? 'Durchschnittstempo' : (lang == 'es' ? 'Ritmo medio' : 'Average pace'))}: ${widget.session.averagePaceFormatted} min/km',
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -202,12 +202,12 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppColors.tint(context),
+                    color: AppColors.softGreenTint,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
                     '${lang == 'pl' ? 'Poziom' : (lang == 'de' ? 'Stufe' : (lang == 'es' ? 'Nivel' : 'Level'))} ${widget.session.tempoLevel}',
-                    style: TextStyle(
+                    style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
                       color: AppColors.forestGreen,
@@ -224,16 +224,16 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
           if (widget.session.type != ActivityType.bike) ...[
             Text(
               LocalizationService.tr('chart_steps_title', lang),
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textDark),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textDark),
             ),
             const SizedBox(height: 12),
             Container(
               height: 180,
               padding: const EdgeInsets.fromLTRB(10, 16, 20, 10),
               decoration: BoxDecoration(
-                color: AppColors.card(context),
+                color: Colors.white,
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.cardBorder(context)),
+                border: Border.all(color: AppColors.border),
               ),
               child: _buildStepsChart(),
             ),
@@ -243,16 +243,16 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
           // 6. Chart: Distance over time
           Text(
             LocalizationService.tr('chart_distance_title', lang),
-            style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textDark),
+            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: AppColors.textDark),
           ),
           const SizedBox(height: 12),
           Container(
             height: 180,
             padding: const EdgeInsets.fromLTRB(10, 16, 20, 10),
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.cardBorder(context)),
+              border: Border.all(color: AppColors.border),
             ),
             child: _buildDistanceChart(),
           ),
@@ -271,7 +271,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
               ),
               child: Text(
                 LocalizationService.tr('save_and_return', lang),
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white),
               ),
             ),
           ),
@@ -292,11 +292,11 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
       children: [
         Text(
           label,
-          style: TextStyle(
+          style: const TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.5,
-            color: AppColors.subtext(context),
+            color: AppColors.textSecondary,
           ),
         ),
         const SizedBox(height: 4),
@@ -318,10 +318,10 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
               const SizedBox(width: 2),
               Text(
                 unit,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.subtext(context),
+                  color: AppColors.textSecondary,
                 ),
               ),
             ],
@@ -353,7 +353,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
               final unit = lang == 'pl' ? 'kroki' : (lang == 'de' ? 'Schritte' : (lang == 'es' ? 'pasos' : 'steps'));
               return LineTooltipItem(
                 '${spot.y.round()} $unit',
-                TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+                const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
               );
             }).toList(),
           ),
@@ -372,7 +372,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
               reservedSize: 24,
               getTitlesWidget: (val, meta) => Text(
                 '${val.toInt()}m',
-                style: TextStyle(color: AppColors.textMuted, fontSize: 10),
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 10),
               ),
             ),
           ),
@@ -383,7 +383,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                 final unit = lang == 'pl' ? 'kroki' : (lang == 'de' ? 'Schritte' : (lang == 'es' ? 'pasos' : 'steps'));
                 return Text(
                   unit,
-                  style: TextStyle(color: AppColors.textMuted, fontSize: 10, fontWeight: FontWeight.w600),
+                  style: const TextStyle(color: AppColors.textMuted, fontSize: 10, fontWeight: FontWeight.w600),
                 );
               },
             ),
@@ -393,7 +393,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
               reservedSize: 40,
               getTitlesWidget: (val, meta) => Text(
                 val.toInt().toString(),
-                style: TextStyle(color: AppColors.textMuted, fontSize: 10),
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 10),
               ),
             ),
           ),
@@ -438,7 +438,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
             getTooltipItems: (touchedSpots) => touchedSpots.map((spot) {
               return LineTooltipItem(
                 '${spot.y.toStringAsFixed(2)} km',
-                TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+                const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
               );
             }).toList(),
           ),
@@ -457,7 +457,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
               reservedSize: 24,
               getTitlesWidget: (val, meta) => Text(
                 '${val.toInt()}m',
-                style: TextStyle(color: AppColors.textMuted, fontSize: 10),
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 10),
               ),
             ),
           ),
@@ -472,7 +472,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
               reservedSize: 40,
               getTitlesWidget: (val, meta) => Text(
                 val.toStringAsFixed(2),
-                style: TextStyle(color: AppColors.textMuted, fontSize: 10),
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 10),
               ),
             ),
           ),

@@ -19,13 +19,13 @@ class SettingsScreen extends StatelessWidget {
     final activeType = userProvider.activeActivityType;
 
     return Scaffold(
-      backgroundColor: AppColors.bg(context),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
         title: Text(
           LocalizationService.tr('tab_settings', lang),
-          style: TextStyle(
+          style: const TextStyle(
             fontWeight: FontWeight.bold,
-            color: AppColors.text(context),
+            color: AppColors.textDark,
           ),
         ),
       ),
@@ -36,9 +36,9 @@ class SettingsScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.cardBorder(context)),
+              border: Border.all(color: AppColors.border),
             ),
             child: Row(
               children: [
@@ -63,7 +63,7 @@ class SettingsScreen extends StatelessWidget {
                                 : (lang == 'es'
                                     ? 'Modo de actividad actual'
                                     : 'Active activity mode')),
-                        style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+                        style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                       ),
                       const SizedBox(height: 2),
                       Text(
@@ -99,9 +99,9 @@ class SettingsScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.cardBorder(context)),
+              border: Border.all(color: AppColors.border),
             ),
             child: Row(
               children: [
@@ -111,16 +111,16 @@ class SettingsScreen extends StatelessWidget {
                     children: [
                       Text(
                         profile.name,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.text(context),
+                          color: AppColors.textDark,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
                         activeType.streakText(profile.streakWeeks, lang),
-                        style: TextStyle(fontSize: 13, color: AppColors.textSecondary),
+                        style: const TextStyle(fontSize: 13, color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -134,9 +134,9 @@ class SettingsScreen extends StatelessWidget {
           // Options section
           Container(
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.cardBorder(context)),
+              border: Border.all(color: AppColors.border),
             ),
             child: Column(
               children: [
@@ -145,69 +145,47 @@ class SettingsScreen extends StatelessWidget {
                   leading: Icon(Icons.flag_outlined, color: activeType.color),
                   title: Text(
                     LocalizationService.tr('weekly_goal_header', lang),
-                    style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.textDark),
+                    style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.textDark),
                   ),
                   subtitle: Text(
                     '${userProvider.currentModeWeeklyGoal.toInt()} km (${activeType.getLocalizedName(lang)})',
-                    style: TextStyle(color: AppColors.textSecondary),
+                    style: const TextStyle(color: AppColors.textSecondary),
                   ),
                   trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.textSecondary),
                   onTap: () => _showEditGoalDialog(context, userProvider.currentModeWeeklyGoal, activeType),
                 ),
-                Divider(height: 1, indent: 56, color: AppColors.divider),
+                const Divider(height: 1, indent: 56, color: AppColors.divider),
 
                 // Tempo settings
                 ListTile(
                   leading: Icon(Icons.speed, color: activeType.color),
                   title: Text(
                     '${LocalizationService.tr('tempo_settings', lang)}: ${activeType.getLocalizedName(lang)}',
-                    style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.textDark),
+                    style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.textDark),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   subtitle: Text(
                     LocalizationService.tr('tempo_desc', lang),
-                    style: TextStyle(color: AppColors.textSecondary),
+                    style: const TextStyle(color: AppColors.textSecondary),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),
                   trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.textSecondary),
                   onTap: () => TempoSettingsDialog.show(context, mode: activeType),
                 ),
-                Divider(height: 1, indent: 56, color: AppColors.divider),
-
-                // Dark Mode toggle
-                SwitchListTile(
-                  secondary: Icon(
-                    userProvider.isDarkMode ? Icons.dark_mode_rounded : Icons.light_mode_rounded,
-                    color: AppColors.forestGreenAccent,
-                  ),
-                  title: Text(
-                    lang == 'pl'
-                        ? 'Tryb ciemny'
-                        : lang == 'de'
-                            ? 'Dunkelmodus'
-                            : lang == 'es'
-                                ? 'Modo oscuro'
-                                : 'Dark mode',
-                    style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.text(context)),
-                  ),
-                  value: userProvider.isDarkMode,
-                  activeThumbColor: AppColors.forestGreenAccent,
-                  onChanged: (val) => userProvider.setDarkMode(val),
-                ),
-                Divider(height: 1, indent: 56, color: AppColors.divider),
+                const Divider(height: 1, indent: 56, color: AppColors.divider),
 
                 // Language change
                 ListTile(
                   leading: const Icon(Icons.language, color: AppColors.forestGreen),
                   title: Text(
                     lang == 'pl' ? 'Język aplikacji' : lang == 'de' ? 'Sprache' : lang == 'es' ? 'Idioma' : 'Language',
-                    style: TextStyle(fontWeight: FontWeight.w600, color: AppColors.textDark),
+                    style: const TextStyle(fontWeight: FontWeight.w600, color: AppColors.textDark),
                   ),
                   subtitle: Text(
                     '${LocalizationService.languageFlags[lang]} ${LocalizationService.languageNames[lang]}',
-                    style: TextStyle(color: AppColors.textSecondary),
+                    style: const TextStyle(color: AppColors.textSecondary),
                   ),
                   trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.textSecondary),
                   onTap: () => _showLanguagePicker(context, userProvider),
@@ -221,10 +199,10 @@ class SettingsScreen extends StatelessWidget {
           // Scheduled habit prompts header
           Text(
             _habitsTitle(lang, activeType),
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.bold,
-              color: AppColors.text(context),
+              color: AppColors.textDark,
             ),
           ),
           const SizedBox(height: 10),
@@ -232,9 +210,9 @@ class SettingsScreen extends StatelessWidget {
           // Habits list
           Container(
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(24),
-              border: Border.all(color: AppColors.cardBorder(context)),
+              border: Border.all(color: AppColors.border),
             ),
             child: Column(
               children: [
@@ -243,7 +221,7 @@ class SettingsScreen extends StatelessWidget {
                     padding: const EdgeInsets.all(20),
                     child: Text(
                       lang == 'pl' ? 'Brak zdefiniowanych powodów do aktywności.' : 'No activity reasons defined.',
-                      style: TextStyle(color: AppColors.textSecondary),
+                      style: const TextStyle(color: AppColors.textSecondary),
                     ),
                   )
                 else
@@ -265,10 +243,10 @@ class SettingsScreen extends StatelessWidget {
                           },
                           title: Text(
                             habit.getLocalizedTitle(lang),
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.text(context),
+                              color: AppColors.textDark,
                             ),
                           ),
                           subtitle: Text(
@@ -319,7 +297,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ),
                         if (i < profile.habits.length - 1)
-                          Divider(height: 1, indent: 16, color: AppColors.divider),
+                          const Divider(height: 1, indent: 16, color: AppColors.divider),
                       ],
                     );
                   }),
@@ -336,7 +314,7 @@ class SettingsScreen extends StatelessWidget {
               icon: const Icon(Icons.add_rounded, color: AppColors.forestGreen),
               label: Text(
                 LocalizationService.tr('add_custom_walk', lang),
-                style: TextStyle(
+                style: const TextStyle(
                   color: AppColors.forestGreen,
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
@@ -351,7 +329,7 @@ class SettingsScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: AppColors.card(context),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: Colors.redAccent.withValues(alpha: 0.3)),
             ),
@@ -367,7 +345,7 @@ class SettingsScreen extends StatelessWidget {
                 icon: const Icon(Icons.restart_alt_rounded, size: 22),
                 label: Text(
                   LocalizationService.tr('reset_app', lang),
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                 ),
               ),
             ),
@@ -379,18 +357,18 @@ class SettingsScreen extends StatelessWidget {
           Center(
             child: Column(
               children: [
-                Text(
+                const Text(
                   'My Steps',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: AppColors.subtext(context),
+                    color: AppColors.textSecondary,
                     fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   lang == 'pl' ? 'Wersja 1.0.5' : 'Version 1.0.5',
-                  style: TextStyle(color: AppColors.subtext(context), fontSize: 12),
+                  style: const TextStyle(color: AppColors.textSecondary, fontSize: 12),
                 ),
               ],
             ),
@@ -417,7 +395,7 @@ class SettingsScreen extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
               child: Text(
                 LocalizationService.tr('select_mode', lang),
-                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textDark),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textDark),
               ),
             ),
             const SizedBox(height: 12),
@@ -549,7 +527,7 @@ class SettingsScreen extends StatelessWidget {
             return ListTile(
               leading: Text(
                 LocalizationService.languageFlags[entry.key] ?? '🦫',
-                style: TextStyle(fontSize: 24),
+                style: const TextStyle(fontSize: 24),
               ),
               title: Text(
                 entry.value,
@@ -629,11 +607,11 @@ class SettingsScreen extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         title: Text(
           LocalizationService.tr('reset_dialog_title', lang),
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: const TextStyle(fontWeight: FontWeight.bold),
         ),
         content: Text(
           LocalizationService.tr('reset_dialog_desc', lang),
-          style: TextStyle(fontSize: 14, height: 1.4),
+          style: const TextStyle(fontSize: 14, height: 1.4),
         ),
         actions: [
           TextButton(

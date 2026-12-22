@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 class AppColors {
   // Brand colors matching the My Steps icon aesthetic (blue -> cyan -> mint)
   static const Color background = Color(0xFFF3F8FC); // Clean icy-blue tint
-  static const Color darkBackground = Color(0xFF0B101B); // Deep obsidian midnight
+  static const Color darkBackground = Color(0xFF111714); // Deep night forest
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color darkSurface = Color(0xFF131B2B); // Elevated midnight slate
+  static const Color darkSurface = Color(0xFF1A231F); // Dark card surface
   static const Color cardBg = Color(0xFFFFFFFF);
-  static const Color darkCardBg = Color(0xFF131B2B);
+  static const Color darkCardBg = Color(0xFF1A231F);
 
   // Primary Deep Blue (Primary action, active ring, active button)
   static const Color forestGreen = Color(0xFF1D4ED8);
@@ -39,9 +39,9 @@ class AppColors {
 
   // Borders & Dividers
   static const Color border = Color(0xFFE1ECF5);
-  static const Color darkBorder = Color(0xFF1F2B40);
+  static const Color darkBorder = Color(0xFF293730);
   static const Color divider = Color(0xFFEBF2F8);
-  static const Color darkDivider = Color(0xFF1B2638);
+  static const Color darkDivider = Color(0xFF222E28);
 
   // Legacy/Activity colors
   static const Color walkColor = Color(0xFF1D4ED8);
