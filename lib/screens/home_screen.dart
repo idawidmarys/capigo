@@ -1,3 +1,4 @@
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -87,7 +88,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final goalKm = userProvider.currentModeWeeklyGoal;
     final progress = userProvider.weeklyProgress;
     final kmLeft = userProvider.kmLeftToGoal;
-    final recentSessions = userProvider.recentSessions;
+    final recentSessions = userProvider.recentSessions.take(5).toList();
     final tracking = context.watch<TrackingProvider>();
 
     return RefreshIndicator(
@@ -164,7 +165,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Icon(Icons.speed, size: 14, color: currentType.color),
                       const SizedBox(width: 4),
                       Text(
-                        'Tempo',
+                        lang == 'en' ? 'Pace' : (lang == 'es' ? 'Ritmo' : 'Tempo'),
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -615,6 +616,11 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
           ),
+
+          const SizedBox(height: 20),
+
+          // Three 7-day charts: Steps, Distance (km), Calories (kcal)
+          _buildHome7DayCharts(context, userProvider, currentType, lang),
 
           const SizedBox(height: 24),
 
@@ -1118,6 +1124,226 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildHome7DayCharts(
+    BuildContext context,
+    UserProvider userProvider,
+    ActivityType currentType,
+    String lang,
+  ) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final List<double> dailySteps = List.filled(7, 0.0);
+    final List<double> dailyKm = List.filled(7, 0.0);
+    final List<double> dailyKcal = List.filled(7, 0.0);
+    final List<String> dayLabels = [];
+
+    for (int i = 0; i < 7; i++) {
+      final day = today.subtract(Duration(days: 6 - i));
+      dayLabels.add(DateFormat.E(lang).format(day));
+      final daySessions = userProvider.allSessions.where((s) =>
+          (userProvider.showAllActivities || s.type == currentType) &&
+          s.startTime.year == day.year &&
+          s.startTime.month == day.month &&
+          s.startTime.day == day.day);
+      dailySteps[i] = daySessions.fold<int>(0, (sum, s) => sum + s.steps).toDouble();
+      dailyKm[i] = daySessions.fold<double>(0.0, (sum, s) => sum + s.distanceKm);
+      dailyKcal[i] = daySessions.fold<int>(0, (sum, s) => sum + s.calories).toDouble();
+    }
+
+    final stepsTitle = lang == 'pl'
+        ? 'Kroki (ostatnie 7 dni)'
+        : (lang == 'de'
+            ? 'Schritte (letzte 7 Tage)'
+            : (lang == 'es' ? 'Pasos (últimos 7 días)' : 'Steps (last 7 days)'));
+    final kmTitle = lang == 'pl'
+        ? 'Kilometry (ostatnie 7 dni)'
+        : (lang == 'de'
+            ? 'Kilometer (letzte 7 Tage)'
+            : (lang == 'es' ? 'Kilómetros (últimos 7 días)' : 'Kilometers (last 7 days)'));
+    final kcalTitle = lang == 'pl'
+        ? 'Kalorie (ostatnie 7 dni)'
+        : (lang == 'de'
+            ? 'Kalorien (letzte 7 Tage)'
+            : (lang == 'es' ? 'Calorías (últimos 7 días)' : 'Calories (last 7 days)'));
+
+    return Column(
+      children: [
+        _buildSingle7DayBarChart(
+          title: stepsTitle,
+          unit: lang == 'pl' ? 'kroki' : (lang == 'de' ? 'Schritte' : (lang == 'es' ? 'pasos' : 'steps')),
+          values: dailySteps,
+          dayLabels: dayLabels,
+          color: currentType.color,
+          isDecimal: false,
+          defaultMaxY: 1000,
+        ),
+        const SizedBox(height: 12),
+        _buildSingle7DayBarChart(
+          title: kmTitle,
+          unit: 'km',
+          values: dailyKm,
+          dayLabels: dayLabels,
+          color: currentType.color,
+          isDecimal: true,
+          defaultMaxY: 5,
+        ),
+        const SizedBox(height: 12),
+        _buildSingle7DayBarChart(
+          title: kcalTitle,
+          unit: 'kcal',
+          values: dailyKcal,
+          dayLabels: dayLabels,
+          color: currentType.color,
+          isDecimal: false,
+          defaultMaxY: 300,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSingle7DayBarChart({
+    required String title,
+    required String unit,
+    required List<double> values,
+    required List<String> dayLabels,
+    required Color color,
+    required bool isDecimal,
+    required double defaultMaxY,
+  }) {
+    final maxVal = values.reduce((a, b) => a > b ? a : b);
+    final double maxY = maxVal > 0
+        ? (isDecimal ? ((maxVal * 1.25 * 10).ceilToDouble() / 10) : (maxVal * 1.25).ceilToDouble())
+        : defaultMaxY;
+
+    return Container(
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: AppColors.border),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.02),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.textDark,
+                ),
+              ),
+              Text(
+                unit,
+                style: const TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textSecondary,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          SizedBox(
+            height: 135,
+            child: BarChart(
+              BarChartData(
+                maxY: maxY,
+                barTouchData: BarTouchData(
+                  enabled: true,
+                  touchTooltipData: BarTouchTooltipData(
+                    getTooltipColor: (_) => const Color(0xFF4B5563),
+                    getTooltipItem: (group, groupIndex, rod, rodIndex) {
+                      final valText = isDecimal
+                          ? rod.toY.toStringAsFixed(1)
+                          : rod.toY.round().toString();
+                      return BarTooltipItem(
+                        '$valText $unit',
+                        const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 12,
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                gridData: FlGridData(
+                  show: true,
+                  drawVerticalLine: false,
+                  horizontalInterval: maxY / 3,
+                  getDrawingHorizontalLine: (value) => FlLine(
+                    color: AppColors.border,
+                    strokeWidth: 1,
+                  ),
+                ),
+                borderData: FlBorderData(show: false),
+                titlesData: FlTitlesData(
+                  topTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  rightTitles: const AxisTitles(sideTitles: SideTitles(showTitles: false)),
+                  leftTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      reservedSize: 38,
+                      interval: maxY / 3,
+                      getTitlesWidget: (value, meta) => Text(
+                        isDecimal ? value.toStringAsFixed(1) : value.round().toString(),
+                        style: const TextStyle(fontSize: 10, color: AppColors.textSecondary),
+                      ),
+                    ),
+                  ),
+                  bottomTitles: AxisTitles(
+                    sideTitles: SideTitles(
+                      showTitles: true,
+                      getTitlesWidget: (value, meta) {
+                        final idx = value.toInt();
+                        if (idx < 0 || idx >= dayLabels.length) return const SizedBox.shrink();
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            dayLabels[idx],
+                            style: const TextStyle(
+                              fontSize: 11,
+                              fontWeight: FontWeight.w600,
+                              color: AppColors.textSecondary,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                barGroups: List.generate(7, (i) {
+                  return BarChartGroupData(
+                    x: i,
+                    barRods: [
+                      BarChartRodData(
+                        toY: values[i],
+                        color: color,
+                        width: 16,
+                        borderRadius: const BorderRadius.vertical(top: Radius.circular(6)),
+                      ),
+                    ],
+                  );
+                }),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

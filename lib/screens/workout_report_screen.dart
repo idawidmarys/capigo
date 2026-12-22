@@ -344,6 +344,20 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
 
     return LineChart(
       LineChartData(
+        lineTouchData: LineTouchData(
+          enabled: true,
+          touchTooltipData: LineTouchTooltipData(
+            getTooltipColor: (_) => const Color(0xFF4B5563),
+            getTooltipItems: (touchedSpots) => touchedSpots.map((spot) {
+              final lang = context.read<UserProvider>().languageCode;
+              final unit = lang == 'pl' ? 'kroki' : (lang == 'de' ? 'Schritte' : (lang == 'es' ? 'pasos' : 'steps'));
+              return LineTooltipItem(
+                '${spot.y.round()} $unit',
+                const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+              );
+            }).toList(),
+          ),
+        ),
         gridData: FlGridData(
           show: true,
           drawVerticalLine: false,
@@ -363,12 +377,23 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
             ),
           ),
           leftTitles: AxisTitles(
+            axisNameWidget: Builder(
+              builder: (context) {
+                final lang = context.read<UserProvider>().languageCode;
+                final unit = lang == 'pl' ? 'kroki' : (lang == 'de' ? 'Schritte' : (lang == 'es' ? 'pasos' : 'steps'));
+                return Text(
+                  unit,
+                  style: const TextStyle(color: AppColors.textMuted, fontSize: 10, fontWeight: FontWeight.w600),
+                );
+              },
+            ),
+            axisNameSize: 18,
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 36,
+              reservedSize: 40,
               getTitlesWidget: (val, meta) => Text(
                 val.toInt().toString(),
-                style: const TextStyle(color: Colors.white, fontSize: 10),
+                style: const TextStyle(color: AppColors.textMuted, fontSize: 10),
               ),
             ),
           ),
@@ -406,6 +431,18 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
 
     return LineChart(
       LineChartData(
+        lineTouchData: LineTouchData(
+          enabled: true,
+          touchTooltipData: LineTouchTooltipData(
+            getTooltipColor: (_) => const Color(0xFF4B5563),
+            getTooltipItems: (touchedSpots) => touchedSpots.map((spot) {
+              return LineTooltipItem(
+                '${spot.y.toStringAsFixed(2)} km',
+                const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 12),
+              );
+            }).toList(),
+          ),
+        ),
         gridData: FlGridData(
           show: true,
           drawVerticalLine: false,
@@ -425,11 +462,16 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
             ),
           ),
           leftTitles: AxisTitles(
+            axisNameWidget: const Text(
+              'km',
+              style: TextStyle(color: AppColors.textMuted, fontSize: 10, fontWeight: FontWeight.w600),
+            ),
+            axisNameSize: 18,
             sideTitles: SideTitles(
               showTitles: true,
-              reservedSize: 36,
+              reservedSize: 40,
               getTitlesWidget: (val, meta) => Text(
-                '${val.toStringAsFixed(2)}k',
+                val.toStringAsFixed(2),
                 style: const TextStyle(color: AppColors.textMuted, fontSize: 10),
               ),
             ),
