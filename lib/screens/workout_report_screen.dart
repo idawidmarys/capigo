@@ -188,12 +188,12 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Średnie tempo: ${widget.session.tempoName}',
+                        '${lang == 'pl' ? 'Średnie tempo' : (lang == 'de' ? 'Durchschnittstempo' : (lang == 'es' ? 'Ritmo medio' : 'Average pace'))}: ${widget.session.tempoName}',
                         style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: AppColors.textDark),
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        'Średnie tempo: ${widget.session.averagePaceFormatted} min/km',
+                        '${lang == 'pl' ? 'Średnie tempo' : (lang == 'de' ? 'Durchschnittstempo' : (lang == 'es' ? 'Ritmo medio' : 'Average pace'))}: ${widget.session.averagePaceFormatted} min/km',
                         style: const TextStyle(fontSize: 12, color: AppColors.textSecondary),
                       ),
                     ],
@@ -206,7 +206,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    'Poziom ${widget.session.tempoLevel}',
+                    '${lang == 'pl' ? 'Poziom' : (lang == 'de' ? 'Stufe' : (lang == 'es' ? 'Nivel' : 'Level'))} ${widget.session.tempoLevel}',
                     style: const TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
