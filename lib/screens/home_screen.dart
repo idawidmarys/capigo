@@ -156,7 +156,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     color: AppColors.card(context),
                     borderRadius: BorderRadius.circular(14),
                     border: Border.all(
-                      color: AppColors.border,
+                      color: AppColors.cardBorder(context),
                     ),
                   ),
                   child: Row(
@@ -173,6 +173,26 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                       ),
                     ],
+                  ),
+                ),
+              ),
+
+              const SizedBox(width: 8),
+
+              // Dark Mode Toggle Button
+              GestureDetector(
+                onTap: () => userProvider.setDarkMode(!userProvider.isDarkMode),
+                child: Container(
+                  padding: const EdgeInsets.all(6),
+                  decoration: BoxDecoration(
+                    color: AppColors.card(context),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: AppColors.cardBorder(context)),
+                  ),
+                  child: Icon(
+                    userProvider.isDarkMode ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
+                    size: 18,
+                    color: userProvider.isDarkMode ? const Color(0xFFFBBF24) : AppColors.text(context),
                   ),
                 ),
               ),
@@ -249,7 +269,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   : 'Ready for today\'s ${currentType.getLocalizedName(lang)}?')),
                       style: TextStyle(
                         fontSize: 13,
-                        color: AppColors.textSecondary,
+                        color: AppColors.subtext(context),
                         fontWeight: FontWeight.w500,
                       ),
                     ),
@@ -391,7 +411,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                     decoration: BoxDecoration(
-                      color: AppColors.softGreenTint,
+                      color: AppColors.tint(context),
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: const Text(
@@ -437,7 +457,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               fontSize: 11,
                               fontWeight: FontWeight.w800,
                               letterSpacing: 0.9,
-                              color: AppColors.textSecondary,
+                              color: AppColors.subtext(context),
                             ),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -920,7 +940,7 @@ class _HomeScreenState extends State<HomeScreen> {
         color: AppColors.card(context),
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: AppColors.border,
+          color: AppColors.cardBorder(context),
         ),
       ),
       child: Row(
@@ -957,7 +977,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                         decoration: BoxDecoration(
-                          color: AppColors.softGreenTint,
+                          color: AppColors.tint(context),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Row(
@@ -980,7 +1000,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   '$min min • ${session.tempoName} • ${session.calories} kcal',
                   style: TextStyle(
                     fontSize: 12,
-                    color: AppColors.textSecondary,
+                    color: AppColors.subtext(context),
                   ),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
@@ -1252,7 +1272,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textSecondary,
+                  color: AppColors.subtext(context),
                 ),
               ),
             ],
@@ -1287,7 +1307,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   drawVerticalLine: false,
                   horizontalInterval: maxY / 3,
                   getDrawingHorizontalLine: (value) => FlLine(
-                    color: AppColors.border,
+                    color: AppColors.cardBorder(context),
                     strokeWidth: 1,
                   ),
                 ),
@@ -1319,7 +1339,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             style: TextStyle(
                               fontSize: 11,
                               fontWeight: FontWeight.w600,
-                              color: AppColors.textSecondary,
+                              color: AppColors.subtext(context),
                             ),
                           ),
                         );

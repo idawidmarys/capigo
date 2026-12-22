@@ -56,7 +56,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                   width: 76,
                   height: 76,
                   decoration: BoxDecoration(
-                    color: AppColors.softGreenTint,
+                    color: AppColors.tint(context),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: ClipRRect(
@@ -134,7 +134,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                     ),
                   ],
                 ),
-                const Divider(height: 28),
+                Divider(height: 28),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -175,7 +175,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                   width: 44,
                   height: 44,
                   decoration: BoxDecoration(
-                    color: AppColors.softGreenTint,
+                    color: AppColors.tint(context),
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: const Center(
@@ -202,7 +202,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                   decoration: BoxDecoration(
-                    color: AppColors.softGreenTint,
+                    color: AppColors.tint(context),
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
@@ -296,7 +296,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
             fontSize: 11,
             fontWeight: FontWeight.w700,
             letterSpacing: 0.5,
-            color: AppColors.textSecondary,
+            color: AppColors.subtext(context),
           ),
         ),
         const SizedBox(height: 4),
@@ -321,7 +321,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textSecondary,
+                  color: AppColors.subtext(context),
                 ),
               ),
             ],

@@ -224,7 +224,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppColors.softGreenTint,
+              color: AppColors.tint(context),
               borderRadius: BorderRadius.circular(24),
               border: Border.all(color: AppColors.forestGreen.withValues(alpha: 0.15)),
             ),
@@ -314,7 +314,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                         color: AppColors.card(context),
                         borderRadius: BorderRadius.circular(20),
                         border: Border.all(
-                          color: AppColors.border,
+                          color: AppColors.cardBorder(context),
                         ),
                         boxShadow: [
                           BoxShadow(
@@ -385,7 +385,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                                   '${session.type.getLocalizedName(lang)} • $min min • ${session.tempoName}',
                                   style: TextStyle(
                                     fontSize: 12,
-                                    color: AppColors.textSecondary,
+                                    color: AppColors.subtext(context),
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -708,7 +708,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                       decoration: BoxDecoration(
-                        color: AppColors.softGreenTint,
+                        color: AppColors.tint(context),
                         borderRadius: BorderRadius.circular(10),
                       ),
                       child: Text(

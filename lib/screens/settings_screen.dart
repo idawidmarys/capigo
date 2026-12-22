@@ -154,7 +154,7 @@ class SettingsScreen extends StatelessWidget {
                   trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.textSecondary),
                   onTap: () => _showEditGoalDialog(context, userProvider.currentModeWeeklyGoal, activeType),
                 ),
-                const Divider(height: 1, indent: 56, color: AppColors.divider),
+                Divider(height: 1, indent: 56, color: AppColors.divider),
 
                 // Tempo settings
                 ListTile(
@@ -174,7 +174,7 @@ class SettingsScreen extends StatelessWidget {
                   trailing: const Icon(Icons.arrow_forward_ios, size: 14, color: AppColors.textSecondary),
                   onTap: () => TempoSettingsDialog.show(context, mode: activeType),
                 ),
-                const Divider(height: 1, indent: 56, color: AppColors.divider),
+                Divider(height: 1, indent: 56, color: AppColors.divider),
 
                 // Dark Mode toggle
                 SwitchListTile(
@@ -196,7 +196,7 @@ class SettingsScreen extends StatelessWidget {
                   activeThumbColor: AppColors.forestGreenAccent,
                   onChanged: (val) => userProvider.setDarkMode(val),
                 ),
-                const Divider(height: 1, indent: 56, color: AppColors.divider),
+                Divider(height: 1, indent: 56, color: AppColors.divider),
 
                 // Language change
                 ListTile(
@@ -319,7 +319,7 @@ class SettingsScreen extends StatelessWidget {
                           ),
                         ),
                         if (i < profile.habits.length - 1)
-                          const Divider(height: 1, indent: 16, color: AppColors.divider),
+                          Divider(height: 1, indent: 16, color: AppColors.divider),
                       ],
                     );
                   }),
@@ -379,18 +379,18 @@ class SettingsScreen extends StatelessWidget {
           Center(
             child: Column(
               children: [
-                const Text(
+                Text(
                   'My Steps',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
-                    color: AppColors.textSecondary,
+                    color: AppColors.subtext(context),
                     fontSize: 13,
                   ),
                 ),
                 const SizedBox(height: 2),
                 Text(
                   lang == 'pl' ? 'Wersja 1.0.5' : 'Version 1.0.5',
-                  style: TextStyle(color: AppColors.textSecondary, fontSize: 12),
+                  style: TextStyle(color: AppColors.subtext(context), fontSize: 12),
                 ),
               ],
             ),
