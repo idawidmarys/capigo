@@ -86,7 +86,7 @@ class LocationService {
           distanceFilter: distanceFilter,
           intervalDuration: const Duration(seconds: 1),
           foregroundNotificationConfig: const ForegroundNotificationConfig(
-            notificationTitle: "CapiGo - Spacer w toku 🦫",
+            notificationTitle: "My Steps - Spacer w toku",
             notificationText: "Zapisywanie trasy i parametrów spaceru...",
             enableWakeLock: true,
           ),

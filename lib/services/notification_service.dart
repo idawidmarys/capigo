@@ -11,11 +11,11 @@ class NotificationService {
   static bool _isInitialized = false;
 
   static const String workoutChannelId = 'capigo_workout_tracking';
-  static const String workoutChannelName = 'CapiGo - Rejestracja treningu';
+  static const String workoutChannelName = 'My Steps - Rejestracja treningu';
   static const int workoutNotificationId = 999;
 
   static const String habitsChannelId = 'capigo_habits_reminders';
-  static const String habitsChannelName = 'CapiGo - Przypomnienia o aktywności';
+  static const String habitsChannelName = 'My Steps - Przypomnienia o aktywności';
 
   static Future<void> initialize({Function(String action)? onNotificationAction}) async {
     if (kIsWeb) {
@@ -102,10 +102,10 @@ class NotificationService {
     final String inProgressLabel = _localizedLabel(lang, 'in_progress');
     final String stepsLabel = _localizedLabel(lang, 'steps');
 
-    final String displayName = activityName.isNotEmpty ? activityName : 'CapiGo';
+    final String displayName = activityName.isNotEmpty ? activityName : 'My Steps';
     final String title = isPaused
-        ? 'CapiGo - $displayName $pausedLabel ⏸️'
-        : 'CapiGo - $displayName $inProgressLabel 🦫';
+        ? 'My Steps - $displayName $pausedLabel ⏸️'
+        : 'My Steps - $displayName $inProgressLabel';
     final String body =
         '${distanceKm.toStringAsFixed(2)} km  •  $duration  •  $steps $stepsLabel';
 

@@ -41,7 +41,7 @@ class CapiGoApp extends StatelessWidget {
     final locale = Locale(userProvider.languageCode);
 
     return MaterialApp(
-      title: 'CapiGo',
+      title: 'My Steps',
       debugShowCheckedModeBanner: false,
       locale: DevicePreview.locale(context) ?? locale,
       builder: DevicePreview.appBuilder,

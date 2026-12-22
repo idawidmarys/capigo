@@ -115,7 +115,7 @@ class SettingsScreen extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
                     child: Image.asset(
-                      'assets/images/capigo_logo.png',
+                      'assets/images/my_steps_logo.jpg',
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) => const Icon(
                         Icons.pets,
@@ -379,7 +379,7 @@ class SettingsScreen extends StatelessWidget {
             child: Column(
               children: [
                 const Text(
-                  'CapiGo',
+                  'My Steps',
                   style: TextStyle(
                     fontWeight: FontWeight.bold,
                     color: AppColors.textSecondary,

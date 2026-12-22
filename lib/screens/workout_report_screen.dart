@@ -62,7 +62,7 @@ class _WorkoutReportScreenState extends State<WorkoutReportScreen> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
                     child: Image.asset(
-                      'assets/images/capigo_logo.png',
+                      'assets/images/my_steps_logo.jpg',
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) => const Icon(
                         Icons.pets,

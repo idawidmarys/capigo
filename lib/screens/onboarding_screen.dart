@@ -224,7 +224,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(26),
                 child: Image.asset(
-                  'assets/images/capigo_logo.png',
+                  'assets/images/my_steps_logo.jpg',
                   fit: BoxFit.cover,
                   errorBuilder: (context, error, stackTrace) => const Icon(
                     Icons.pets,
@@ -238,7 +238,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           const SizedBox(height: 16),
           const Center(
             child: Text(
-              'CapiGo',
+              'My Steps',
               style: TextStyle(
                 fontSize: 26,
                 fontWeight: FontWeight.w900,
