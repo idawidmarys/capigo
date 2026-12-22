@@ -98,26 +98,6 @@ class _HomeScreenState extends State<HomeScreen> {
           // Top Bar: Mini capybara logo + Tryb: [Mode] with 3 dots edit button + Tempo + Language
           Row(
             children: [
-              Container(
-                width: 38,
-                height: 38,
-                decoration: BoxDecoration(
-                  color: AppColors.softGreenTint,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
-                  child: Image.asset(
-                    'assets/images/my_steps_logo.jpg',
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.pets,
-                      size: 20,
-                      color: AppColors.forestGreen,
-                    ),
-                  ),
-                ),
-              ),
               const SizedBox(width: 10),
 
               // Mode pill with 3 dots to edit/switch mode anytime (Requirement 5 & 6)
@@ -273,26 +253,6 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ),
                   ],
-                ),
-              ),
-              Container(
-                width: 60,
-                height: 60,
-                decoration: BoxDecoration(
-                  color: AppColors.softGreenTint,
-                  borderRadius: BorderRadius.circular(18),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(18),
-                  child: Image.asset(
-                    'assets/images/my_steps_logo.jpg',
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) => const Icon(
-                      Icons.pets,
-                      size: 32,
-                      color: AppColors.forestGreen,
-                    ),
-                  ),
                 ),
               ),
             ],
