@@ -9,10 +9,10 @@ class AppColors {
   static const Color cardBg = Color(0xFFFFFFFF);
   static const Color darkCardBg = Color(0xFF1A231F);
 
-  // Primary Electric Blue (Primary action, active ring, active button)
-  static const Color forestGreen = Color(0xFF0B63F6);
-  static const Color forestGreenLight = Color(0xFF00A8E8);
-  static const Color forestGreenDark = Color(0xFF0847B5);
+  // Primary Deep Blue (Primary action, active ring, active button)
+  static const Color forestGreen = Color(0xFF1D4ED8);
+  static const Color forestGreenLight = Color(0xFF2563EB);
+  static const Color forestGreenDark = Color(0xFF1E3A8A);
   static const Color forestGreenAccent = Color(0xFF00D09C); // Fresh mint-green accent from icon
 
   // Soft Tint Blue (Progress track, light chips)
@@ -44,7 +44,7 @@ class AppColors {
   static const Color darkDivider = Color(0xFF222E28);
 
   // Legacy/Activity colors
-  static const Color walkColor = Color(0xFF0B63F6);
+  static const Color walkColor = Color(0xFF1D4ED8);
   static const Color jogColor = Color(0xFF5E3A87);
   static const Color runColor = Color(0xFF5E3A87); // Elegancki, lekko ciemny fiolet
 
